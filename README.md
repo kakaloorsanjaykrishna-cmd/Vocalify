@@ -1,52 +1,53 @@
 # 🎙️ Vocalify – Multilingual Text-to-Speech Application
 
 <p align="center">
-  <strong>Transform your words into natural-sounding speech.</strong>
+  <strong>Transform Your Words Into Natural-Sounding Speech.</strong>
 </p>
 
 <p align="center">
-  A web-based multilingual Text-to-Speech application that converts written text into spoken audio with selectable languages and voices.
+  A full-stack multilingual Text-to-Speech web application that converts written text into spoken audio with selectable languages and voices.
 </p>
 
 <p align="center">
-  <a href="https://vocalify-sigma.vercel.app/">Live Demo</a> •
-  <a href="https://github.com/kakaloorsanjaykrishna-cmd/Vocalify">GitHub Repository</a> •
-  <a href="https://vocalify-backend-m1jm.onrender.com/api/health">Backend API</a>
+  <a href="https://vocalify-sigma.vercel.app/">🌐 Live Demo</a> •
+  <a href="https://github.com/kakaloorsanjaykrishna-cmd/Vocalify">💻 GitHub Repository</a> •
+  <a href="https://vocalify-backend-m1jm.onrender.com/api/health">⚙️ Backend API</a>
 </p>
 
 ---
 
 ## 📌 Project Overview
 
-**Vocalify** is a multilingual Text-to-Speech (TTS) web application designed to convert user-provided text into natural-sounding spoken audio.
+Vocalify is a web-based multilingual Text-to-Speech (TTS) application designed to convert user-provided text into natural-sounding spoken audio.
 
-Users can enter or paste text, select a language and voice, generate speech, listen to the resulting audio, adjust playback speed, and download the generated audio in MP3 format.
+Users can enter or paste text, select their preferred language and voice, generate speech, listen to the resulting audio, adjust playback speed, and download the generated speech in MP3 format.
 
-The application follows a full-stack architecture with a React frontend and a Node.js/Express backend integrated with the Edge TTS service.
+The application follows a full-stack architecture using React.js for the frontend and Node.js with Express.js for the backend, integrated with the Edge TTS service.
 
 ## ✨ Features
 
-### Text Management
+### 1. Text Management
 - Enter or paste text for speech conversion.
 - Real-time character and word count.
-- Maximum text length of 500 characters.
+- Maximum input length of 500 characters.
 - Clear text functionality.
 
-### Language and Voice Selection
-- Dynamically retrieve available languages from the backend.
+### 2. Language and Voice Selection
+- Dynamically retrieve available languages.
 - Select voices based on the chosen language.
-- Display available voice information, including gender.
+- Display available voice names and gender information.
+- Support multiple language locales provided by the TTS service.
 
-### Speech Generation
-- Convert text into spoken audio.
+### 3. Speech Generation
+- Convert written text into spoken audio.
 - Generate MP3 audio through the backend.
-- Display generation success and error messages.
-- Handle invalid input and API failures.
+- Display generation status and error messages.
+- Validate text, language and voice inputs.
 
-### Audio Playback
+### 4. Audio Playback
 - Built-in audio player.
 - Play and pause controls.
-- Audio seeking and volume control.
+- Audio seeking and volume adjustment.
 - Adjustable playback speed:
   - 0.75x
   - 1x
@@ -54,31 +55,33 @@ The application follows a full-stack architecture with a React frontend and a No
   - 1.5x
   - 2x
 
-### Download
-- Download generated speech as an MP3 file.
+### 5. Audio Download
+- Download generated speech in MP3 format.
 
-### User Interface
+### 6. User Interface
 - Modern dark-themed interface.
 - Responsive layout.
-- Gradient-based visual elements.
+- Gradient-based visual design.
 - Interactive controls and feedback.
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Category | Technologies |
+| Category | Technology |
 |---|---|
-| Frontend | React.js, JavaScript |
+| Frontend | React.js |
+| Programming Language | JavaScript |
 | Build Tool | Vite |
-| Styling | CSS3 |
-| Backend | Node.js, Express.js |
-| TTS Integration | `@andresaya/edge-tts` |
-| Audio Format | MP3 |
+| Styling | HTML5, CSS3 |
+| Backend | Node.js |
+| Backend Framework | Express.js |
+| Text-to-Speech | `@andresaya/edge-tts` |
 | API Communication | Fetch API |
+| Audio Format | MP3 |
 | Security | Helmet, CORS, Express Rate Limit |
-| Deployment – Frontend | Vercel |
-| Deployment – Backend | Render |
+| Frontend Deployment | Vercel |
+| Backend Deployment | Render |
 | Version Control | Git and GitHub |
 
 ---
@@ -89,15 +92,15 @@ The application follows a full-stack architecture with a React frontend and a No
                  USER
                    |
                    v
-          REACT FRONTEND
-             (Vercel)
-                   |
-                   |
-          Fetch API Requests
+            REACT FRONTEND
+                VERCEL
                    |
                    v
-          EXPRESS BACKEND
-              (Render)
+               FETCH API
+                   |
+                   v
+           NODE.JS + EXPRESS
+                RENDER
                    |
           +--------+--------+
           |        |        |
@@ -106,31 +109,37 @@ The application follows a full-stack architecture with a React frontend and a No
       Validation Service Handling
                    |
                    v
-              EDGE TTS
+               EDGE TTS
                    |
                    v
-            MP3 Audio Buffer
+             MP3 AUDIO
                    |
                    v
-          REACT AUDIO PLAYER
+            REACT FRONTEND
                    |
              +-----+-----+
              |           |
              v           v
-           PLAY       DOWNLOAD
+          PLAYBACK    DOWNLOAD
 ```
 
 ### Application Workflow
 
-1. The user enters text in the Vocalify interface.
-2. The user selects a language and available voice.
-3. The frontend retrieves language and voice information from the backend.
-4. The user requests speech generation.
-5. The backend validates the submitted text, language, and voice.
+<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/becd03d1-3063-4e6b-81d3-cfec0552888e" />
+
+<img width="1201" height="830" alt="image" src="https://github.com/user-attachments/assets/839cc816-974f-4f45-b602-743d22887e8c" />
+
+
+
+1. The user enters text into the Vocalify interface.
+2. The user selects a language and voice.
+3. The frontend requests available languages and voices from the backend.
+4. The user clicks Generate Speech.
+5. The backend validates the request.
 6. The backend communicates with the TTS service.
-7. Generated MP3 audio is returned to the frontend.
-8. The frontend creates an audio object URL and displays the audio player.
-9. The user can play, control, and download the generated speech.
+7. The generated MP3 audio is returned to the frontend.
+8. The frontend creates an audio object URL.
+9. The user can play, control and download the generated audio.
 
 ---
 
@@ -141,10 +150,8 @@ Vocalify/
 │
 ├── client/
 │   ├── public/
-│   │
 │   ├── src/
 │   │   ├── assets/
-│   │   │
 │   │   ├── components/
 │   │   │   ├── AudioPlayer.jsx
 │   │   │   ├── GenerateButton.jsx
@@ -152,50 +159,43 @@ Vocalify/
 │   │   │   ├── SpeechSettings.jsx
 │   │   │   ├── TextInput.jsx
 │   │   │   └── VoiceSelector.jsx
-│   │   │
 │   │   ├── hooks/
 │   │   │   └── useSpeech.js
-│   │   │
 │   │   ├── pages/
 │   │   │   └── Home.jsx
-│   │   │
 │   │   ├── services/
 │   │   │   └── ttsApi.js
-│   │   │
 │   │   ├── styles/
 │   │   │   └── global.css
-│   │   │
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   └── main.jsx
-│   │
 │   ├── package.json
 │   └── vite.config.js
 │
 ├── server/
 │   ├── config/
 │   │   └── voices.js
-│   │
 │   ├── controllers/
 │   │   ├── ttsController.js
 │   │   └── voiceController.js
-│   │
 │   ├── middleware/
 │   │   └── errorMiddleware.js
-│   │
 │   ├── routes/
 │   │   ├── ttsRoutes.js
 │   │   └── voiceRoutes.js
-│   │
 │   ├── services/
 │   │   └── ttsService.js
-│   │
 │   ├── utils/
 │   │   └── validators.js
-│   │
 │   ├── server.js
 │   ├── package.json
 │   └── .env.example
+│
+├── docs/
+│   └── screenshots/
+│       ├── vocalify-home-and-settings.webp
+│       └── vocalify-generated-audio.webp
 │
 ├── .gitignore
 └── README.md
@@ -203,11 +203,27 @@ Vocalify/
 
 ---
 
+## 📸 Application Screenshots
+
+### 1. Main Interface and Language Selection
+
+The main interface allows users to enter text, view character and word counts, select a language and choose an available voice.
+
+![Vocalify Main Interface](docs/screenshots/vocalify-home-and-settings.webp)
+
+### 2. Generated Audio and Playback
+
+After successful speech generation, Vocalify displays the audio player with playback controls, playback speed selection and MP3 download functionality.
+
+![Vocalify Generated Audio](docs/screenshots/vocalify-generated-audio.webp)
+
+---
+
 ## ⚙️ Installation and Setup
 
 ### Prerequisites
 
-Make sure the following tools are installed:
+Install the following tools:
 
 - Node.js
 - npm
@@ -220,7 +236,7 @@ Make sure the following tools are installed:
 git clone https://github.com/kakaloorsanjaykrishna-cmd/Vocalify.git
 ```
 
-Navigate into the project directory:
+Navigate into the project:
 
 ```bash
 cd Vocalify
@@ -228,7 +244,7 @@ cd Vocalify
 
 ### 2. Backend Setup
 
-Navigate to the backend directory:
+Navigate to the server directory:
 
 ```bash
 cd server
@@ -255,10 +271,16 @@ Start the backend:
 npm start
 ```
 
-The backend will run at:
+Backend URL:
 
 ```text
 http://localhost:5000
+```
+
+Health check:
+
+```text
+http://localhost:5000/api/health
 ```
 
 ### 3. Frontend Setup
@@ -281,7 +303,7 @@ Start the development server:
 npm run dev
 ```
 
-The frontend will run at:
+Frontend URL:
 
 ```text
 http://localhost:5173
@@ -289,13 +311,13 @@ http://localhost:5173
 
 ### 4. Production Build
 
-To create a production build of the frontend:
+Generate an optimized frontend production build:
 
 ```bash
 npm run build
 ```
 
-The generated production files will be available in:
+The production files will be generated inside:
 
 ```text
 client/dist/
@@ -305,21 +327,21 @@ client/dist/
 
 ## 🔗 API Documentation
 
-**Base URL – Production**
+### Production Backend URL
 
 ```text
 https://vocalify-backend-m1jm.onrender.com
 ```
 
-### Available Endpoints
+### Available API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/` | Backend welcome message |
-| GET | `/api/health` | Backend health check |
+| GET | `/api/health` | Check backend health |
 | GET | `/api/voices` | Retrieve available voices |
 | GET | `/api/voices/languages` | Retrieve available languages |
-| GET | `/api/voices/:language` | Retrieve voices for a language |
+| GET | `/api/voices/:language` | Retrieve voices by language |
 | POST | `/api/tts` | Generate speech audio |
 
 ### 1. Health Check
@@ -330,9 +352,9 @@ https://vocalify-backend-m1jm.onrender.com
 GET /api/health
 ```
 
-Checks whether the backend is running.
+Checks whether the Vocalify backend is running.
 
-### 2. Get Available Languages
+### 2. Retrieve Available Languages
 
 **Request**
 
@@ -340,9 +362,9 @@ Checks whether the backend is running.
 GET /api/voices/languages
 ```
 
-Returns the languages supported by the available TTS voices.
+Returns the languages available through the TTS voice service.
 
-### 3. Get Available Voices
+### 3. Retrieve All Available Voices
 
 **Request**
 
@@ -352,7 +374,7 @@ GET /api/voices
 
 Returns the available voice information.
 
-### 4. Get Voices by Language
+### 4. Retrieve Voices by Language
 
 **Request**
 
@@ -360,7 +382,7 @@ Returns the available voice information.
 GET /api/voices/en-US
 ```
 
-Returns voices available for the selected language.
+Returns voices available for the specified language locale.
 
 ### 5. Generate Speech
 
@@ -381,26 +403,26 @@ Content-Type: application/json
 }
 ```
 
-Use a voice ID returned by the voices API; the example above illustrates the expected format.
+Use an actual voice ID returned by the voices endpoint.
 
 **Successful Response**
 
-The endpoint returns binary MP3 audio with the following response headers:
+The backend returns binary MP3 audio with these response headers:
 
 ```http
 Content-Type: audio/mpeg
 Content-Disposition: attachment; filename="vocalify-....mp3"
 ```
 
-The frontend receives the response as a Blob and uses it for audio playback and downloading.
+The frontend receives the audio as a Blob and uses it for playback and downloading.
 
-**Possible Error Responses**
+### Error Handling
 
-| Status | Description |
+| HTTP Status | Description |
 |---|---|
-| 400 | Invalid input or missing required fields |
-| 404 | Requested voice or endpoint not found |
-| 415 | Unsupported request content type |
+| 400 | Invalid request or missing input |
+| 404 | Requested endpoint or voice not found |
+| 415 | Unsupported content type |
 | 429 | Too many requests |
 | 500 | Internal server error |
 | 503 | TTS service unavailable |
@@ -409,9 +431,9 @@ The frontend receives the response as a Blob and uses it for audio playback and 
 
 ## 🔒 Security and Validation
 
-Vocalify implements backend protections including:
+Vocalify includes backend security and validation measures:
 
-- Input validation for text, language, and voice.
+- Input validation for text, language and voice.
 - Maximum text length restriction.
 - JSON request body size limit.
 - CORS configuration.
@@ -421,91 +443,64 @@ Vocalify implements backend protections including:
 - Environment variables for deployment configuration.
 - Separation of frontend and backend services.
 
-**Note:** The application does not require a database for its current core functionality.
+**Database:** A database is not required for the current application functionality.
 
 ---
 
 ## 🌐 Live Deployment
 
-The application is deployed using separate frontend and backend hosting services.
+Vocalify is deployed using separate frontend and backend hosting platforms.
 
-| Component | Platform | URL |
+| Component | Platform | Deployment URL |
 |---|---|---|
-| Frontend | Vercel | https://vocalify-sigma.vercel.app/ |
-| Backend | Render | https://vocalify-backend-m1jm.onrender.com/ |
-| Health API | Render | https://vocalify-backend-m1jm.onrender.com/api/health |
-| Source Code | GitHub | https://github.com/kakaloorsanjaykrishna-cmd/Vocalify |
+| Frontend | Vercel | [Open Website](https://vocalify-sigma.vercel.app/) |
+| Backend | Render | [Open Backend](https://vocalify-backend-m1jm.onrender.com/) |
+| Health API | Render | [Check API](https://vocalify-backend-m1jm.onrender.com/api/health) |
+| Source Code | GitHub | [View Repository](https://github.com/kakaloorsanjaykrishna-cmd/Vocalify) |
 
-**Live Application:** https://vocalify-sigma.vercel.app/
+### Live Application
+
+**https://vocalify-sigma.vercel.app/**
 
 ---
 
 ## 🧪 Testing
 
-The following application functions have been tested during development:
+The following functionality has been tested during development:
 
 - Frontend production build.
 - Backend health endpoint.
 - Available languages endpoint.
 - Available voices endpoint.
 - Language-based voice selection.
-- Speech generation.
+- Text-to-speech generation.
 - MP3 audio playback.
 - MP3 download.
-- Production frontend-to-backend integration.
-
-The application has been tested with multiple language and voice selections during development.
+- Frontend-to-backend production integration.
 
 ---
 
-## 📸 Screenshots
+## 🚀 Future Enhancements
 
-Add your actual application screenshots to a folder named:
+Potential improvements for future versions:
 
-```text
-docs/screenshots/
-```
-
-Recommended screenshots:
-
-1. `home-page.png` – Main application interface.
-2. `language-selection.png` – Language and voice selection.
-3. `generated-audio.png` – Successful speech generation and audio player.
-4. `download-audio.png` – MP3 download interface.
-
-You can embed them in this README using:
-
-```markdown
-![Vocalify Home Page](docs/screenshots/home-page.png)
-
-![Generated Audio](docs/screenshots/generated-audio.png)
-```
-
----
-
-## 🚀 Future Improvements
-
-Potential enhancements for future versions include:
-
-- More advanced speech customization.
-- Additional audio output formats.
-- Text-to-speech history.
+- Additional speech customization options.
+- More audio output formats.
+- Speech generation history.
 - Favorite voice management.
 - User authentication.
-- Speech generation history and saved audio.
+- Saved audio management.
 - Additional accessibility features.
 
 ---
 
 ## 🎯 Project Objectives
 
-The primary objectives of Vocalify are:
-
-- To develop a functional multilingual Text-to-Speech web application.
-- To integrate a frontend with a backend TTS service.
-- To implement dynamic language and voice selection.
-- To generate and deliver downloadable audio.
-- To demonstrate full-stack development and production deployment.
+- Develop a functional multilingual Text-to-Speech web application.
+- Integrate a React frontend with a Node.js backend.
+- Implement dynamic language and voice selection.
+- Generate and deliver downloadable MP3 audio.
+- Demonstrate full-stack development and cloud deployment.
 
 ---
 
@@ -517,24 +512,24 @@ B.Tech – Computer Science and Engineering
 
 GitHub: [@kakaloorsanjaykrishna-cmd](https://github.com/kakaloorsanjaykrishna-cmd)
 
-Project: [Vocalify](https://github.com/kakaloorsanjaykrishna-cmd/Vocalify)
+Project Repository: [Vocalify](https://github.com/kakaloorsanjaykrishna-cmd/Vocalify)
 
 ---
 
-## 📄 License and Third-Party Software
+## 📄 Third-Party Software and License
 
-Vocalify currently uses the `@andresaya/edge-tts` package for its TTS integration. This is an unofficial Edge TTS client, not an official Microsoft Azure Speech SDK.
+Vocalify uses the `@andresaya/edge-tts` package for its Text-to-Speech integration. It is an unofficial Edge TTS client and is not the official Microsoft Azure Speech SDK.
 
-Review the package's GPL-3.0 license and the applicable third-party service terms before redistributing the application.
+Review the package's GPL-3.0 license and applicable third-party service terms before redistributing the application.
 
-A project-level license has not been specified in this repository.
+A project-level license has not been specified.
 
 ---
 
 <p align="center">
-  <strong>Vocalify – Transform Your Words Into Voice.</strong>
+  <strong>🎙️ Vocalify – Transform Your Words Into Voice.</strong>
 </p>
 
 <p align="center">
-  Built with ❤️ using React, Node.js, and Express.
+  Built with ❤️ using React, Node.js and Express.js.
 </p>
