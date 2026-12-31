@@ -1,5 +1,6 @@
 
-const API_BASE_URL = "http://localhost:5000/api";
+const API_BASE_URL =
+  "https://vocalify-backend-m1jm.onrender.com/api";
 
 // Fetch available languages
 export const fetchLanguages = async () => {
@@ -18,10 +19,9 @@ export const fetchLanguages = async () => {
 
     return data.languages;
   } catch (error) {
-    throw new Error(
-      "Language API failed.",
-      { cause: error }
-    );
+    throw new Error("Language API failed.", {
+      cause: error,
+    });
   }
 };
 
@@ -42,10 +42,9 @@ export const fetchVoices = async (language) => {
 
     return data.voices;
   } catch (error) {
-    throw new Error(
-      "Voice API failed.",
-      { cause: error }
-    );
+    throw new Error("Voice API failed.", {
+      cause: error,
+    });
   }
 };
 
@@ -89,9 +88,8 @@ export const generateSpeech = async ({
 
     return audioBlob;
   } catch (error) {
-    throw new Error(
-      "Unable to generate speech.",
-      { cause: error }
-    );
+    throw new Error("Unable to generate speech.", {
+      cause: error,
+    });
   }
 };
