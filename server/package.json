@@ -1,0 +1,33 @@
+{
+  "name": "vocalify-server",
+  "version": "1.0.0",
+  "description": "Backend REST API for Vocalify Text-to-Speech Application",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "vocalify",
+    "text-to-speech",
+    "tts",
+    "nodejs",
+    "express",
+    "rest-api"
+  ],
+  "author": "Sanjay Krishna",
+  "license": "ISC",
+  "dependencies": {
+    "@andresaya/edge-tts": "^1.9.2",
+    "@google-cloud/text-to-speech": "^7.3.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
